@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual: Automatización con Macros e IA | Salud</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --verde-salud: #0A6847;
+            --verde-claro: #7ABA78;
+            --verde-pastel: #C1D8C3;
+            --crema: #FAF7F0;
+            --gris-oscuro: #2C3E50;
+            --naranja: #E67E22;
+            --azul: #3498DB;
+        }
+        body { font-family: 'Work Sans', sans-serif; line-height: 1.7; color: var(--gris-oscuro); background: var(--crema); }
+        .hero { background: linear-gradient(135deg, var(--verde-salud) 0%, var(--verde-claro) 100%); color: white; padding: 80px 40px; text-align: center; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -50%; right: -10%; width: 500px; height: 500px; background: rgba(255,255,255,0.1); border-radius: 50%; }
+        .hero h1 { font-family: 'Fraunces', serif; font-size: 3.5em; font-weight: 900; margin-bottom: 20px; position: relative; z-index: 1; }
+        .hero .subtitle { font-size: 1.4em; opacity: 0.95; margin-bottom: 10px; }
+        .hero .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 8px 20px; border-radius: 20px; font-size: 0.9em; margin-top: 15px; }
+        .container { max-width: 1100px; margin: 0 auto; background: white; box-shadow: 0 10px 60px rgba(0,0,0,0.1); }
+        nav { background: var(--verde-salud); padding: 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+        nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; padding: 0; margin: 0; }
+        nav li { flex: 1; min-width: 120px; }
+        nav a { display: block; color: white; text-decoration: none; padding: 15px 20px; text-align: center; transition: all 0.3s; border-bottom: 3px solid transparent; font-weight: 600; font-size: 0.9em; }
+        nav a:hover { background: rgba(255,255,255,0.15); border-bottom-color: var(--verde-claro); }
+        .content { padding: 60px 50px; }
+        section { margin-bottom: 80px; }
+        h2 { font-family: 'Fraunces', serif; color: var(--verde-salud); font-size: 2.5em; font-weight: 900; margin-bottom: 30px; position: relative; padding-left: 20px; }
+        h2::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 6px; background: linear-gradient(to bottom, var(--verde-salud), var(--verde-claro)); border-radius: 3px; }
+        h3 { font-family: 'Fraunces', serif; color: var(--verde-salud); font-size: 1.8em; margin: 40px 0 20px 0; font-weight: 700; }
+        h4 { color: var(--verde-claro); font-size: 1.3em; margin: 25px 0 15px 0; font-weight: 600; }
+        p { margin-bottom: 15px; font-size: 1.05em; }
+        .caja { padding: 25px; margin: 30px 0; border-radius: 12px; border-left: 5px solid; }
+        .objetivo { background: #E8F8F5; border-color: var(--verde-claro); }
+        .objetivo strong { color: var(--verde-salud); font-size: 1.1em; }
+        .importante { background: #FFF4E6; border-color: var(--naranja); position: relative; padding-left: 60px; }
+        .importante::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 25px;
+            width: 2em;
+            height: 2em;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23E67E22" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>') no-repeat center;
+            background-size: contain;
+        }
+        .consejo { background: #EBF5FB; border-color: var(--azul); position: relative; padding-left: 60px; }
+        .consejo::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 25px;
+            width: 2em;
+            height: 2em;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%233498DB" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>') no-repeat center;
+            background-size: contain;
+        }
+        .ejemplo { background: #F4ECF7; border: 2px solid #AF7AC5; padding: 30px; margin: 30px 0; border-radius: 12px; }
+        .ejemplo-titulo { color: #7D3C98; font-weight: 700; font-size: 1.2em; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .ejemplo-titulo::before {
+            content: '';
+            width: 1.5em;
+            height: 1.5em;
+            display: inline-block;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%237D3C98" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>') no-repeat center;
+            background-size: contain;
+        }
+        .ejercicio { background: linear-gradient(135deg, #FFF9E6 0%, #FFFBEB 100%); border: 3px solid #F4D03F; padding: 35px; margin: 40px 0; border-radius: 15px; box-shadow: 0 4px 15px rgba(244, 208, 63, 0.2); }
+        .ejercicio-titulo { color: #B7950B; font-weight: 700; font-size: 1.4em; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+        .ejercicio-titulo::before {
+            content: '';
+            width: 1.6em;
+            height: 1.6em;
+            display: inline-block;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23B7950B" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>') no-repeat center;
+            background-size: contain;
+        }
+        .paso { background: white; padding: 20px; margin: 20px 0; border-radius: 10px; border-left: 5px solid var(--verde-claro); box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s; }
+        .paso:hover { transform: translateX(5px); box-shadow: 0 4px 15px rgba(0,0,0,0.12); }
+        .paso-numero { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--verde-salud), var(--verde-claro)); color: white; width: 36px; height: 36px; border-radius: 50%; font-weight: 700; margin-right: 15px; box-shadow: 0 2px 8px rgba(10, 104, 71, 0.3); }
+        code { background: #F8F9FA; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; color: #E74C3C; font-size: 0.95em; font-weight: 600; }
+        pre { background: #2C3E50; color: #ECF0F1; padding: 25px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border-left: 4px solid var(--verde-claro); }
+        pre code { background: none; color: #ECF0F1; padding: 0; font-weight: 400; }
+        .ilustracion { background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%); border: 3px dashed #ADB5BD; padding: 50px; margin: 30px 0; text-align: center; border-radius: 15px; color: #6C757D; font-style: italic; }
+        .ilustracion::before {
+            content: '';
+            width: 3em;
+            height: 3em;
+            display: block;
+            margin: 0 auto 15px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%236C757D" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>') no-repeat center;
+            background-size: contain;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 30px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-radius: 10px; overflow: hidden; }
+        th { background: linear-gradient(135deg, var(--verde-salud), var(--verde-claro)); color: white; padding: 15px; text-align: left; font-weight: 600; }
+        td { padding: 15px; border-bottom: 1px solid #E9ECEF; }
+        tr:nth-child(even) { background: #F8F9FA; }
+        tr:hover { background: #E8F8F5; }
+        .btn-solucion { background: linear-gradient(135deg, var(--verde-salud), var(--verde-claro)); color: white; border: none; padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1em; font-weight: 600; margin: 20px 0; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(10, 104, 71, 0.3); }
+        .btn-solucion:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(10, 104, 71, 0.4); }
+        .solucion-contenido { display: none; background: #E8F8F5; padding: 25px; margin-top: 15px; border-radius: 10px; border: 2px solid var(--verde-claro); }
+        .checklist { list-style: none; padding-left: 0; }
+        .checklist li { padding: 15px; margin: 10px 0; background: white; border-radius: 8px; border-left: 4px solid var(--verde-claro); cursor: pointer; transition: all 0.3s; }
+        .checklist li:hover { background: #E8F8F5; transform: translateX(5px); }
+        .checklist li::before { content: '☐ '; color: var(--verde-claro); font-weight: bold; margin-right: 12px; font-size: 1.2em; }
+        .checklist li.checked { opacity: 0.6; text-decoration: line-through; }
+        .checklist li.checked::before { content: '☑ '; }
+        dl.glosario { background: #F8F9FA; padding: 30px; margin: 20px 0; border-radius: 10px; }
+        dl.glosario dt { font-weight: 700; color: var(--verde-salud); margin-top: 20px; font-size: 1.1em; }
+        dl.glosario dd { margin-left: 25px; margin-bottom: 15px; padding-left: 15px; border-left: 3px solid var(--verde-pastel); }
+        footer { background: linear-gradient(135deg, var(--verde-salud) 0%, #064635 100%); color: white; padding: 50px; text-align: center; }
+        footer p { margin: 10px 0; opacity: 0.9; }
+        @media print { nav { display: none; } body { background: white; } .container { box-shadow: none; } .btn-solucion { display: none; } }
+        @media (max-width: 768px) { .hero h1 { font-size: 2.5em; } .content { padding: 40px 25px; } nav li { min-width: 100%; } h2 { font-size: 2em; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Automatización con Macros e IA</h1>
+            <p class="subtitle">Guía práctica para directivos del sector salud</p>
+            <div class="badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+                    <path d="M3 3v18h18"/>
+                    <path d="M18 17V9"/>
+                    <path d="M13 17V5"/>
+                    <path d="M8 17v-3"/>
+                </svg>
+                Sin conocimientos de programación necesarios
+            </div>
+            <p style="margin-top: 30px; font-size: 0.95em; opacity: 0.9;">
+                Basado en la clase impartida por <strong>Adriana Rivera Sequieros</strong><br>
+                16 de diciembre de 2024 | Diploma de Desarrollo Directivo en el Sector Salud
+            </p>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#intro">Introducción</a></li>
+                <li><a href="#cap1">Preparación</a></li>
+                <li><a href="#cap2">Instrucciones IA</a></li>
+                <li><a href="#cap3">Implementación</a></li>
+                <li><a href="#cap4">Errores</a></li>
+                <li><a href="#cap5">Aplicaciones</a></li>
+                <li><a href="#ejercicios">Ejercicios</a></li>
+                <li><a href="#glosario">Glosario</a></li>
+            </ul>
+        </nav>
+        
+        <div class="content">
+            <section id="intro">
+                <h2>Introducción: Por qué automatizar con macros e IA</h2>
+                
+                <div class="caja objetivo">
+                    <strong>Objetivo del manual:</strong> Capacitar a directivos del sector salud para automatizar tareas repetitivas en Excel mediante macros creadas con asistencia de inteligencia artificial, sin necesidad de conocimientos previos de programación.
+                </div>
+                
+                <h3>¿Qué es una macro y por qué debería interesarme?</h3>
+                <p>Una <strong>macro</strong> es un conjunto de instrucciones automatizadas que ejecutan tareas repetitivas en Excel. Piense en ella como un "robot virtual" que puede realizar en segundos operaciones que le llevarían horas haciendo manualmente.</p>
+                
+                <div class="ejemplo">
+                    <div class="ejemplo-titulo">Ejemplo del sector salud</div>
+                    <p><strong>Situación sin macro:</strong> Cada mes, debe comparar manualmente la lista de 350 farmacéuticos colegiados con la base de datos de personal del SAS para identificar nuevas incorporaciones. Le toma aproximadamente 3 horas.</p>
+                    <p><strong>Situación con macro:</strong> Ejecuta una macro que compara ambas listas automáticamente en 15 segundos, generando un informe con los nuevos colegiados destacados en amarillo.</p>
+                    <p><strong>Ahorro:</strong> 3 horas mensuales = 36 horas anuales = casi 1 semana laboral completa.</p>
+                </div>
+                
+                <h3>¿Qué aporta la inteligencia artificial?</h3>
+                <p>Tradicionalmente, crear macros requería aprender VBA (Visual Basic for Applications), un lenguaje de programación. Con herramientas de IA como ChatGPT, Claude o Copilot, usted solo necesita:</p>
+                
+                <ol style="padding-left: 25px; margin-top: 15px;">
+                    <li style="margin-bottom: 10px;"><strong>Describir en lenguaje natural</strong> qué tarea desea automatizar</li>
+                    <li style="margin-bottom: 10px;"><strong>Copiar y pegar</strong> el código que la IA genera</li>
+                    <li style="margin-bottom: 10px;"><strong>Ejecutar</strong> la macro</li>
+                </ol>
+                
+                <div class="caja consejo">
+                    No necesita entender cada línea de código. Debe entender qué hace el código en conjunto y cómo darle instrucciones precisas a la IA.
+                </div>
+                
+                <h3>Aplicaciones típicas en gestión sanitaria</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Área</th>
+                            <th>Tarea manual</th>
+                            <th>Automatización con macro</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Farmacia Hospitalaria</strong></td>
+                            <td>Comparar prescripciones con formulario terapéutico</td>
+                            <td>Detectar automáticamente medicamentos fuera de guía</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RRHH Sanitarios</strong></td>
+                            <td>Consolidar turnos de 12 unidades en un solo cuadrante</td>
+                            <td>Fusionar y formatear automáticamente todos los archivos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gestión de Pacientes</strong></td>
+                            <td>Identificar pacientes pendientes de seguimiento</td>
+                            <td>Cruzar citas programadas vs. citas realizadas</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Indicadores</strong></td>
+                            <td>Calcular KPIs mensuales de 20 variables</td>
+                            <td>Generar dashboard automático con gráficos incluidos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Compras</strong></td>
+                            <td>Comparar precios de 200 referencias entre proveedores</td>
+                            <td>Identificar la mejor oferta para cada producto</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Requisitos previos</h3>
+                <ul class="checklist">
+                    <li>Microsoft Excel instalado (versión 2010 o superior)</li>
+                    <li>Acceso a una herramienta de IA (ChatGPT, Claude, Copilot, etc.)</li>
+                    <li>Permisos de administrador en su equipo (para activar macros)</li>
+                    <li>Datos organizados en formato tabla con encabezados claros</li>
+                </ul>
+                
+                <div class="caja importante">
+                    Este manual asume que sus datos están en Excel. Si trabaja con bases de datos más complejas (SQL, Access), las macros pueden no ser la herramienta más adecuada. Consulte con su departamento de TI.
+                </div>
+            </section>
+            
+            <section id="cap1">
+                <h2>Capítulo 1: Preparación del Entorno de Trabajo</h2>
+                
+                <p>Antes de crear su primera macro, debe configurar Excel correctamente. Este proceso solo necesita realizarse <strong>una vez por ordenador</strong>.</p>
+                
+                <h3>Paso 1: Activar la pestaña "Programador"</h3>
+                
+                <div class="paso">
+                    <span class="paso-numero">1</span>
+                    <strong>Abra Excel</strong> y haga clic en <code>Archivo</code> (esquina superior izquierda).
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">2</span>
+                    Seleccione <code>Opciones</code> (última opción del menú lateral).
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">3</span>
+                    En la ventana emergente, haga clic en <code>Personalizar cinta de opciones</code>.
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">4</span>
+                    En la columna derecha ("Pestañas principales"), marque la casilla <code>☑ Programador</code> (o "Desarrollador" según su versión).
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">5</span>
+                    Haga clic en <code>Aceptar</code>. Ahora verá una nueva pestaña "Programador" en la cinta de opciones de Excel.
+                </div>
+                
+                <div class="ilustracion">
+                    Captura de pantalla: Ventana "Opciones de Excel" con la casilla "Programador" marcada en la sección "Personalizar cinta de opciones"
+                </div>
+                
+                <div class="caja consejo">
+                    Si no tiene permisos para modificar las opciones de Excel, contacte con su departamento de TI. Necesitará esta pestaña activada para trabajar con macros.
+                </div>
+                
+                <h3>Paso 2: Configurar la seguridad de macros (recomendado)</h3>
+                
+                <p>Por seguridad, Excel puede bloquear la ejecución de macros. Configuraremos un nivel de seguridad equilibrado.</p>
+                
+                <div class="paso">
+                    <span class="paso-numero">1</span>
+                    En la pestaña <code>Programador</code>, haga clic en <code>Seguridad de macros</code>.
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">2</span>
+                    Seleccione: <code>⦿ Deshabilitar todas las macros con notificación</code> (opción recomendada).
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">3</span>
+                    Haga clic en <code>Aceptar</code>.
+                </div>
+                
+                <div class="caja importante">
+                    Con esta configuración, Excel le avisará cuando un archivo contenga macros y usted podrá decidir si habilitarlas o no. Nunca habilite macros de archivos de origen desconocido.
+                </div>
+                
+                <h3>Paso 3: Guardar archivos en formato correcto (.xlsm)</h3>
+                
+                <p>Este es el error más común: crear una macro y perderla al cerrar el archivo.</p>
+                
+                <div class="caja importante">
+                    Los archivos estándar de Excel (.xlsx) NO GUARDAN MACROS. Debe usar el formato .xlsm (Libro de Excel habilitado para macros).
+                </div>
+                
+                <h4>Cómo guardar correctamente:</h4>
+                
+                <div class="paso">
+                    <span class="paso-numero">1</span>
+                    Haga clic en <code>Archivo > Guardar como</code>.
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">2</span>
+                    En el campo "Tipo", seleccione: <code>Libro de Excel habilitado para macros (*.xlsm)</code>.
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">3</span>
+                    Asigne un nombre descriptivo (ej: "ComparadorFarmaceuticos.xlsm") y guarde.
+                </div>
+                
+                <div class="ilustracion">
+                    Captura de pantalla: Ventana "Guardar como" con el desplegable "Tipo" mostrando "Libro de Excel habilitado para macros (*.xlsm)" seleccionado
+                </div>
+                
+                <h3>Resumen del capítulo</h3>
+                
+                <ul class="checklist">
+                    <li>Pestaña "Programador" activada y visible</li>
+                    <li>Seguridad de macros configurada con notificación</li>
+                    <li>Archivo guardado en formato .xlsm</li>
+                    <li>Comprensión de por qué estos pasos son críticos</li>
+                </ul>
+            </section>
+            
+            <section id="cap2">
+                <h2>Capítulo 2: Comunicarse con la IA (Ingeniería del Prompt)</h2>
+                
+                <p>La calidad de la macro que obtenga depende directamente de la <strong>precisión de sus instrucciones</strong> a la IA. Este capítulo le enseña a formular solicitudes efectivas.</p>
+                
+                <h3>Anatomía de un prompt efectivo</h3>
+                
+                <p>Un buen prompt para crear macros debe incluir estos elementos:</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Elemento</th>
+                            <th>Descripción</th>
+                            <th>Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Lenguaje</strong></td>
+                            <td>Especificar VBA para Excel</td>
+                            <td>"Necesito una macro en VBA para Excel..."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Acción</strong></td>
+                            <td>Qué debe hacer la macro</td>
+                            <td>"...que compare dos hojas..."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Origen</strong></td>
+                            <td>Dónde están los datos de entrada</td>
+                            <td>"...la hoja 'Personal' y la hoja 'Colegiados'..."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Criterio</strong></td>
+                            <td>Qué columna usar de referencia</td>
+                            <td>"...usando la columna 'DNI' como identificador..."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Destino</strong></td>
+                            <td>Dónde colocar resultados</td>
+                            <td>"...y genere una hoja 'Nuevos' con los registros..."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6. Formato</strong></td>
+                            <td>Cómo presentar resultados</td>
+                            <td>"...resaltando las filas nuevas en amarillo"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>7. Validación</strong></td>
+                            <td>Controles y mensajes</td>
+                            <td>"...y muestre un mensaje final con el total"</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Ejemplo completo de prompt bien estructurado</h3>
+                
+                <div class="ejemplo">
+                    <div class="ejemplo-titulo">Caso: Comparación de listas de farmacéuticos</div>
+                    
+                    <p><strong>Prompt para la IA:</strong></p>
+                    <pre><code>Necesito una macro en VBA para Excel que realice lo siguiente:
+
+1. Compare la hoja "Personal_SAS" con la hoja "Colegiados_2024"
+2. Use la columna "DNI" como identificador único
+3. Identifique los DNIs que están en "Colegiados_2024" pero NO en "Personal_SAS"
+4. Cree una nueva hoja llamada "Nuevas_Incorporaciones"
+5. Copie las filas completas de los nuevos colegiados a esta hoja
+6. Resalte estas filas con fondo amarillo
+7. Muestre un mensaje final indicando: "Se encontraron X nuevas incorporaciones"
+8. Si la hoja "Nuevas_Incorporaciones" ya existe, elimínela y créela de nuevo
+9. Use Option Explicit y declare todas las variables</code></pre>
+                    
+                    <p style="margin-top: 20px;"><strong>Por qué este prompt es efectivo:</strong></p>
+                    <ul style="padding-left: 25px;">
+                        <li>✅ Especifica el lenguaje (VBA)</li>
+                        <li>✅ Nombra exactamente las hojas involucradas</li>
+                        <li>✅ Define el criterio de comparación (columna DNI)</li>
+                        <li>✅ Establece el resultado esperado</li>
+                        <li>✅ Incluye control de errores (eliminar hoja si existe)</li>
+                        <li>✅ Solicita retroalimentación (mensaje final)</li>
+                        <li>✅ Pide buenas prácticas (Option Explicit)</li>
+                    </ul>
+                </div>
+                
+                <h3>Elementos avanzados para incluir en sus prompts</h3>
+                
+                <h4>1. Control de errores</h4>
+                <div class="caja consejo">
+                    Siempre solicite que la macro elimine y recree hojas de resultados si ya existen. Esto evita errores de duplicidad en ejecuciones repetidas.
+                </div>
+                
+                <h4>2. Mensajes de confirmación</h4>
+                <div class="caja consejo">
+                    Los mensajes finales le permiten verificar que la macro funcionó correctamente.
+                </div>
+                
+                <h4>3. Buenas prácticas de código</h4>
+                <pre><code>• Usa Option Explicit al inicio
+• Declara todas las variables con tipos específicos
+• Añade comentarios explicativos en el código
+• Desactiva actualización de pantalla para mayor velocidad</code></pre>
+                
+                <h3>Errores comunes en los prompts y cómo evitarlos</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>❌ Prompt impreciso</th>
+                            <th>✅ Prompt preciso</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>"Compara dos hojas"</td>
+                            <td>"Compara la hoja 'Datos2024' con 'Datos2025'"</td>
+                        </tr>
+                        <tr>
+                            <td>"Busca duplicados"</td>
+                            <td>"Identifica DNIs duplicados en la columna B"</td>
+                        </tr>
+                        <tr>
+                            <td>"Haz un informe"</td>
+                            <td>"Crea una hoja 'Resumen' con tabla dinámica de categorías"</td>
+                        </tr>
+                        <tr>
+                            <td>"Marca las diferencias"</td>
+                            <td>"Resalta en rojo las celdas que no coinciden"</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Plantilla reutilizable de prompt</h3>
+                
+                <p>Copie y adapte esta plantilla para sus casos de uso:</p>
+                
+                <pre><code>Necesito una macro en VBA para Excel que:
+
+1. DATOS DE ENTRADA:
+   - Hoja origen: [nombre exacto]
+   - Columnas relevantes: [A, B, C...]
+   
+2. PROCESO:
+   - Acción principal: [comparar/filtrar/calcular/consolidar]
+   - Criterio: [qué columna o condición usar]
+   
+3. RESULTADOS:
+   - Hoja destino: [nombre]
+   - Formato: [resaltados, ordenación, etc.]
+   
+4. CONTROLES:
+   - Si la hoja destino existe, eliminarla y recrearla
+   - Mostrar mensaje final con: [información a reportar]
+   - Usar Option Explicit y declarar variables
+
+5. CONSIDERACIONES ESPECIALES:
+   - [Cualquier requisito adicional específico]</code></pre>
+                
+                <h3>Resumen del capítulo</h3>
+                
+                <ul class="checklist">
+                    <li>Un prompt efectivo especifica: lenguaje, acción, origen, criterio, destino, formato y validación</li>
+                    <li>Siempre incluya el nombre exacto de hojas y columnas</li>
+                    <li>Solicite controles de error y mensajes de confirmación</li>
+                    <li>Use la plantilla reutilizable para estandarizar sus solicitudes</li>
+                    <li>Practique formulando prompts antes de enviárselos a la IA</li>
+                </ul>
+            </section>
+            
+            <section id="cap3">
+                <h2>Capítulo 3: Implementación y Ejecución del Código</h2>
+                
+                <p>Una vez que la IA ha generado el código VBA, debe trasladarlo correctamente a Excel y ejecutarlo. Este capítulo detalla el proceso paso a paso.</p>
+                
+                <h3>Fase 1: Obtener el código de la IA</h3>
+                
+                <div class="paso">
+                    <span class="paso-numero">1</span>
+                    <strong>Envíe su prompt</strong> a la herramienta de IA (ChatGPT, Claude, Copilot, etc.)
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">2</span>
+                    La IA responderá con un <strong>bloque de código</strong> que típicamente comienza con <code>Sub NombreDeLaMacro()</code> y termina con <code>End Sub</code>
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">3</span>
+                    <strong>Copie TODO el código</strong> generado, desde la primera línea hasta <code>End Sub</code>
+                </div>
+                
+                <div class="caja importante">
+                    Asegúrese de copiar el código completo. Si la IA lo presenta en un cuadro con botón "Copiar código", use ese botón para evitar errores de formato.
+                </div>
+                
+                <h3>Fase 2: Crear la macro en Excel</h3>
+                
+                <div class="paso">
+                    <span class="paso-numero">1</span>
+                    En Excel, vaya a la pestaña <code>Programador</code>
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">2</span>
+                    Haga clic en el botón <code>Macros</code> (o presione Alt+F8)
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">3</span>
+                    En la ventana "Macro", escriba un <strong>nombre sin espacios</strong> para su macro (ej: <code>ComparadorListas</code>)
+                </div>
+                
+                <div class="caja consejo">
+                    Use nombres descriptivos sin espacios, acentos ni caracteres especiales. Buenos ejemplos: ComparadorFarmaceuticos, GeneradorInforme, CalculadorGastos
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">4</span>
+                    Haga clic en el botón <code>Crear</code> (NO en "Ejecutar" todavía)
+                </div>
+                
+                <h3>Fase 3: Insertar el código</h3>
+                
+                <p>Al hacer clic en "Crear", se abrirá el <strong>Editor de Visual Basic</strong> (VBE).</p>
+                
+                <div class="paso">
+                    <span class="paso-numero">1</span>
+                    Verá un espacio con algunas líneas ya escritas:
+                    <pre><code>Sub ComparadorListas()
+
+End Sub</code></pre>
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">2</span>
+                    <strong>Borre TODO</strong> el contenido existente (seleccione con Ctrl+A y pulse Suprimir)
+                </div>
+                
+                <div class="caja importante">
+                    Debe eliminar el contenido predeterminado antes de pegar el código de la IA. Si no lo hace, tendrá código duplicado y provocará errores.
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">3</span>
+                    <strong>Pegue</strong> el código completo que copió de la IA (Ctrl+V)
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">4</span>
+                    Verifique visualmente que el código comience con <code>Sub</code> (o <code>Public Sub</code>) y termine con <code>End Sub</code>
+                </div>
+                
+                <h3>Fase 4: Guardar el código</h3>
+                
+                <div class="caja importante">
+                    CRÍTICO: Debe guardar el código en el editor ANTES de intentar ejecutarlo.
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">1</span>
+                    En el Editor de Visual Basic, haga clic en el <strong>icono del disco</strong> (💾) o presione <code>Ctrl+S</code>
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">2</span>
+                    <strong>No cierre</strong> el editor todavía. Pasaremos directamente a la ejecución
+                </div>
+                
+                <h3>Fase 5: Ejecutar la macro</h3>
+                
+                <div class="paso">
+                    <span class="paso-numero">1</span>
+                    Vuelva a Excel (puede minimizar el Editor de Visual Basic o usar Alt+Tab)
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">2</span>
+                    <strong>Sitúese en la hoja de datos principal</strong> que utilizará la macro
+                </div>
+                
+                <div class="caja consejo">
+                    Aunque no siempre es obligatorio, es buena práctica estar en la hoja de datos antes de ejecutar la macro.
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">3</span>
+                    Vaya a <code>Programador > Macros</code> (o presione Alt+F8)
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">4</span>
+                    Seleccione su macro en la lista y haga clic en <code>Ejecutar</code>
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">5</span>
+                    Si todo funciona correctamente, verá:
+                    <ul style="margin-top: 10px; padding-left: 25px;">
+                        <li>Excel procesando datos (puede ser instantáneo o tomar segundos)</li>
+                        <li>Aparición de la nueva hoja de resultados</li>
+                        <li>Un mensaje de confirmación (si lo solicitó en el prompt)</li>
+                    </ul>
+                </div>
+                
+                <h3>Atajos de teclado útiles</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Acción</th>
+                            <th>Atajo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Abrir ventana de Macros</td>
+                            <td><code>Alt + F8</code></td>
+                        </tr>
+                        <tr>
+                            <td>Abrir Editor de Visual Basic</td>
+                            <td><code>Alt + F11</code></td>
+                        </tr>
+                        <tr>
+                            <td>Guardar en el Editor VBA</td>
+                            <td><code>Ctrl + S</code></td>
+                        </tr>
+                        <tr>
+                            <td>Ejecutar macro desde el editor</td>
+                            <td><code>F5</code></td>
+                        </tr>
+                        <tr>
+                            <td>Detener ejecución de macro</td>
+                            <td><code>Ctrl + Pausa</code> o <code>Esc</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Resumen del capítulo</h3>
+                
+                <ul class="checklist">
+                    <li>Copiar el código COMPLETO generado por la IA</li>
+                    <li>Crear macro con nombre descriptivo sin espacios</li>
+                    <li>Borrar contenido predeterminado antes de pegar</li>
+                    <li>GUARDAR el código en el editor (Ctrl+S)</li>
+                    <li>Ejecutar desde la ventana de Macros (Alt+F8)</li>
+                    <li>Verificar que nombres de hojas coincidan exactamente</li>
+                </ul>
+            </section>
+            
+            <section id="cap4">
+                <h2>Capítulo 4: Gestión de Errores y Depuración</h2>
+                
+                <p>Es completamente normal que una macro no funcione a la primera. Este capítulo le enseña a identificar, comunicar y resolver errores de forma sistemática.</p>
+                
+                <h3>Tipos comunes de errores</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo de error</th>
+                            <th>Síntoma</th>
+                            <th>Causa frecuente</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Error de compilación</strong></td>
+                            <td>Mensaje al intentar ejecutar</td>
+                            <td>Código incompleto o mal copiado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Error de ejecución</strong></td>
+                            <td>Macro se inicia pero se detiene</td>
+                            <td>Nombre de hoja o columna incorrecto</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Error lógico</strong></td>
+                            <td>Macro termina pero resultados incorrectos</td>
+                            <td>Prompt mal especificado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Macro no aparece</strong></td>
+                            <td>No se lista en ventana de Macros</td>
+                            <td>Código no guardado o archivo no .xlsm</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>El método sistemático de resolución: "Captura y Corrige"</h3>
+                
+                <p>Cuando aparece un error, siga estos pasos:</p>
+                
+                <div class="paso">
+                    <span class="paso-numero">1</span>
+                    <strong>No cierre el mensaje de error.</strong> Léalo con atención.
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">2</span>
+                    <strong>Tome una captura de pantalla</strong> que muestre el mensaje completo y el contexto
+                </div>
+                
+                <div class="caja consejo">
+                    Use la tecla "Impr Pant" (Print Screen) o la herramienta de recortes de Windows (Win + Shift + S).
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">3</span>
+                    <strong>Anote información adicional:</strong> código de error, descripción, línea donde ocurrió
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">4</span>
+                    <strong>Regrese a la IA</strong> y envíe un mensaje con la captura o descripción del error
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">5</span>
+                    La IA analizará el error y proporcionará <strong>código corregido</strong>.
+                </div>
+                
+                <h3>El método "Machacar" para actualizar código</h3>
+                
+                <p>Cuando la IA le proporciona código corregido, NO cree una macro nueva. En su lugar:</p>
+                
+                <div class="caja importante">
+                    NUNCA cree múltiples versiones de la misma macro (ComparadorListas, ComparadorListas2, ComparadorListas_v3). Esto genera confusión y desorden.
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">1</span>
+                    En Excel, vaya a <code>Programador > Macros</code> (Alt+F8)
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">2</span>
+                    <strong>Seleccione la macro existente</strong> que falló
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">3</span>
+                    Haga clic en <code>Modificar</code> (NO en Crear)
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">4</span>
+                    En el Editor VBA, <strong>seleccione TODO el código antiguo</strong> (Ctrl+A) y bórrelo
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">5</span>
+                    <strong>Pegue el código corregido</strong> que le proporcionó la IA
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">6</span>
+                    <strong>Guarde</strong> (Ctrl+S) y ejecute nuevamente
+                </div>
+                
+                <h3>Errores específicos y sus soluciones</h3>
+                
+                <h4>Error 9: "Subíndice fuera del intervalo"</h4>
+                <p><strong>Causa:</strong> El código busca una hoja con un nombre que no existe o está mal escrito.</p>
+                <p><strong>Solución:</strong> Verifique que los nombres de las hojas en su archivo Excel coincidan EXACTAMENTE (incluidas mayúsculas y espacios) con los nombres en el código.</p>
+                
+                <h4>Error 307: "No se puede mover a la ubicación especificada"</h4>
+                <p><strong>Causa:</strong> Intenta crear una hoja con un nombre que ya existe y no se eliminó previamente.</p>
+                <p><strong>Solución:</strong> Asegúrese de que el prompt incluye: "Si la hoja [nombre] ya existe, elimínala antes de crear una nueva".</p>
+                
+                <h4>Error 1004: "Error definido por la aplicación"</h4>
+                <p><strong>Causa:</strong> Múltiples posibles causas (rango inválido, hoja protegida, archivo de solo lectura).</p>
+                <p><strong>Solución:</strong> Envíe captura completa a la IA y describa qué estaba haciendo la macro justo antes del error.</p>
+                
+                <h4>Error 13: "No coinciden los tipos"</h4>
+                <p><strong>Causa:</strong> Intenta realizar operaciones numéricas con texto o viceversa.</p>
+                <p><strong>Solución:</strong> Verifique que las columnas contienen el tipo de dato esperado (números en columnas numéricas, texto en columnas de texto).</p>
+                
+                <h3>Prevención de errores: Verificación previa</h3>
+                
+                <div class="caja consejo">
+                    Antes de ejecutar cualquier macro por primera vez, realice esta lista de verificación:
+                </div>
+                
+                <ul class="checklist">
+                    <li>Los nombres de hojas en Excel coinciden EXACTAMENTE con los del código</li>
+                    <li>Los nombres de columnas tienen encabezados en la primera fila</li>
+                    <li>No hay celdas combinadas en los datos</li>
+                    <li>El archivo está guardado como .xlsm</li>
+                    <li>El código está guardado en el editor (Ctrl+S)</li>
+                    <li>No hay otras macros ejecutándose</li>
+                    <li>Tiene una copia de seguridad de los datos importantes</li>
+                </ul>
+                
+                <h3>Cuándo consultar con IT en lugar de insistir</h3>
+                
+                <p>Solicite ayuda técnica profesional si:</p>
+                
+                <ul style="padding-left: 25px;">
+                    <li>Ha intentado 3 correcciones con la IA sin éxito</li>
+                    <li>El error menciona "Permisos", "Acceso denegado" o "Protegido"</li>
+                    <li>La macro necesita acceder a archivos en red o servidores</li>
+                    <li>Los datos superan 100.000 filas (puede requerir otras herramientas)</li>
+                    <li>Excel se congela o cierra al ejecutar la macro</li>
+                </ul>
+                
+                <h3>Resumen del capítulo</h3>
+                
+                <ul class="checklist">
+                    <li>Los errores son normales y manejables</li>
+                    <li>Siempre capture el mensaje de error completo</li>
+                    <li>Use el método "Machacar" para actualizar código (no cree duplicados)</li>
+                    <li>Verifique nombres exactos de hojas y columnas</li>
+                    <li>Comunique los errores a la IA con contexto claro</li>
+                    <li>Realice la lista de verificación antes de cada ejecución</li>
+                </ul>
+            </section>
+            
+            <section id="cap5">
+                <h2>Capítulo 5: Aplicaciones Avanzadas y Casos de Uso</h2>
+                
+                <p>Una vez dominados los fundamentos, las macros pueden aplicarse a escenarios más complejos y diversos. Este capítulo explora aplicaciones avanzadas relevantes para el sector salud.</p>
+                
+                <h3>Múltiples macros en un mismo archivo</h3>
+                
+                <p>Puede crear tantas macros como necesite en un solo archivo .xlsm, cada una con una función específica.</p>
+                
+                <div class="ejemplo">
+                    <div class="ejemplo-titulo">Caso: Gestión integral de farmacia hospitalaria</div>
+                    
+                    <p>Un mismo archivo podría contener estas macros:</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre de macro</th>
+                                <th>Función</th>
+                                <th>Hojas que utiliza</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>ValidarPrescripciones</code></td>
+                                <td>Identifica medicamentos fuera de formulario</td>
+                                <td>Prescripciones, FormularioTerapeutico</td>
+                            </tr>
+                            <tr>
+                                <td><code>CalcularConsumos</code></td>
+                                <td>Suma consumos mensuales por servicio</td>
+                                <td>Dispensaciones, Servicios</td>
+                            </tr>
+                            <tr>
+                                <td><code>AlertasStock</code></td>
+                                <td>Detecta medicamentos bajo stock mínimo</td>
+                                <td>Inventario, NivelesMinimos</td>
+                            </tr>
+                            <tr>
+                                <td><code>GenerarInforme</code></td>
+                                <td>Consolida indicadores en hoja resumen</td>
+                                <td>Todas las anteriores</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p style="margin-top: 20px;"><strong>Ventaja:</strong> Puede ejecutar cada macro independientemente según necesite, o crear una macro maestra que ejecute todas en secuencia.</p>
+                </div>
+                
+                <h3>Automatización más allá de Excel: Word y PowerPoint</h3>
+                
+                <p>VBA no se limita a Excel. Puede automatizar tareas en todo el ecosistema Microsoft Office.</p>
+                
+                <h4>Automatización en Word</h4>
+                
+                <div class="ejemplo">
+                    <div class="ejemplo-titulo">Caso: Generación automática de informes clínicos</div>
+                    
+                    <p><strong>Objetivo:</strong> Crear informes individualizados para 50 pacientes usando una plantilla de Word.</p>
+                    
+                    <p><strong>Proceso:</strong></p>
+                    <ol style="padding-left: 25px;">
+                        <li>En Excel, tiene una hoja "Pacientes" con columnas: [Nombre, DNI, Diagnóstico, Tratamiento]</li>
+                        <li>En Word, tiene una plantilla con marcadores: {Nombre}, {DNI}, {Diagnóstico}, {Tratamiento}</li>
+                        <li>Crea una macro en Excel que:
+                            <ul style="margin-top: 10px;">
+                                <li>Lee cada fila de datos de pacientes</li>
+                                <li>Abre la plantilla de Word</li>
+                                <li>Reemplaza los marcadores con datos reales</li>
+                                <li>Guarda cada informe como "Informe_[NombrePaciente].docx"</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+                
+                <h4>Automatización en PowerPoint</h4>
+                
+                <div class="ejemplo">
+                    <div class="ejemplo-titulo">Caso: Convertir texto en diapositivas automáticamente</div>
+                    
+                    <p><strong>Objetivo:</strong> Transformar una lista de puntos clave en una presentación estructurada.</p>
+                    
+                    <p><strong>Método:</strong> Una macro puede leer datos de Excel (títulos y contenidos en dos columnas) y crear automáticamente una presentación de PowerPoint con una diapositiva por cada fila.</p>
+                </div>
+                
+                <h3>Análisis de sentimientos en encuestas</h3>
+                
+                <div class="ejemplo">
+                    <div class="ejemplo-titulo">Caso: Análisis de comentarios de pacientes</div>
+                    
+                    <p><strong>Situación:</strong> Ha recibido 300 respuestas a la pregunta "¿Qué le pareció la atención recibida?" y necesita categorizarlas como positivas, negativas o neutras.</p>
+                    
+                    <p><strong>Método con macro:</strong></p>
+                    <ol style="padding-left: 25px;">
+                        <li>Crear diccionarios de palabras clave:
+                            <ul style="margin-top: 10px;">
+                                <li>Positivas: excelente, bueno, amable, rápido, profesional, satisfecho</li>
+                                <li>Negativas: malo, lento, grosero, insatisfecho, deficiente, pésimo</li>
+                            </ul>
+                        </li>
+                        <li>La macro analiza cada comentario y:
+                            <ul style="margin-top: 10px;">
+                                <li>Cuenta coincidencias con palabras positivas y negativas</li>
+                                <li>Asigna categoría según preponderancia</li>
+                                <li>Añade una columna "Sentimiento" con el resultado</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    
+                    <div class="caja importante" style="margin-top: 20px;">
+                        Este análisis es básico y no equivale a técnicas avanzadas de procesamiento de lenguaje natural. Sirve para clasificaciones rápidas, no para análisis académicos rigurosos.
+                    </div>
+                </div>
+                
+                <h3>Consolidación de múltiples archivos</h3>
+                
+                <div class="ejemplo">
+                    <div class="ejemplo-titulo">Caso: Unificar cuadrantes de turnos de enfermería</div>
+                    
+                    <p><strong>Situación:</strong> Recibe 15 archivos Excel de diferentes plantas con los turnos mensuales de enfermería. Necesita consolidarlos en un solo archivo maestro.</p>
+                    
+                    <p><strong>Ventaja:</strong> Tarea que tomaría 2 horas se reduce a 30 segundos con una macro que:
+                    <ul style="margin-top: 10px; padding-left: 25px;">
+                        <li>Solicita al usuario seleccionar una carpeta</li>
+                        <li>Identifica todos los archivos .xlsx relevantes</li>
+                        <li>Copia datos de cada archivo</li>
+                        <li>Los consolida en una sola hoja</li>
+                        <li>Añade columna indicando el archivo de origen</li>
+                    </ul>
+                </div>
+                
+                <h3>Límites y alternativas a las macros</h3>
+                
+                <p>Las macros son poderosas pero tienen limitaciones:</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Situación</th>
+                            <th>¿Usar macro?</th>
+                            <th>Alternativa recomendada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Menos de 100.000 filas</td>
+                            <td style="color: #27AE60; font-weight: bold;">✅ Sí</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>Más de 1 millón de filas</td>
+                            <td style="color: #E74C3C; font-weight: bold;">❌ No</td>
+                            <td>Power Query, Python, SQL</td>
+                        </tr>
+                        <tr>
+                            <td>Análisis estadístico complejo</td>
+                            <td style="color: #E74C3C; font-weight: bold;">❌ No</td>
+                            <td>R, Python, SPSS</td>
+                        </tr>
+                        <tr>
+                            <td>Tarea muy repetitiva (diaria)</td>
+                            <td style="color: #F39C12; font-weight: bold;">⚠️ Considerar</td>
+                            <td>Power Automate, scripts programados</td>
+                        </tr>
+                        <tr>
+                            <td>Compartir con múltiples usuarios</td>
+                            <td style="color: #F39C12; font-weight: bold;">⚠️ Con precaución</td>
+                            <td>Aplicación web, Power Apps</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Resumen del capítulo</h3>
+                
+                <ul class="checklist">
+                    <li>Un archivo puede contener múltiples macros especializadas</li>
+                    <li>VBA automatiza Word, PowerPoint y Excel de forma integrada</li>
+                    <li>Las macros pueden analizar texto no estructurado básicamente</li>
+                    <li>Consolidación de archivos ahorra horas de trabajo manual</li>
+                    <li>Dashboards automáticos facilitan la toma de decisiones</li>
+                    <li>Conozca cuándo las macros NO son la herramienta adecuada</li>
+                </ul>
+            </section>
+            
+            <section id="ejercicios">
+                <h2>Ejercicios Prácticos Progresivos</h2>
+                
+                <p>Esta sección presenta ejercicios de dificultad creciente basados en casos reales del sector salud. Intente cada ejercicio antes de ver la solución.</p>
+                
+                <h3>Ejercicio 1: Identificar nuevas incorporaciones (Nivel Básico)</h3>
+                
+                <div class="ejercicio">
+                    <div class="ejercicio-titulo">Enunciado</div>
+                    
+                    <p><strong>Contexto:</strong> Gestiona el personal de farmacia en su hospital. Cada mes, Recursos Humanos le envía una lista actualizada de farmacéuticos, y usted necesita identificar las nuevas incorporaciones respecto al mes anterior.</p>
+                    
+                    <p><strong>Datos disponibles:</strong></p>
+                    <ul style="padding-left: 25px;">
+                        <li><strong>Hoja "Noviembre":</strong> Columnas [DNI, Nombre, Apellidos, Categoría]</li>
+                        <li><strong>Hoja "Diciembre":</strong> Mismas columnas</li>
+                    </ul>
+                    
+                    <p><strong>Objetivo:</strong> Crear una macro que identifique farmacéuticos en "Diciembre" que NO estaban en "Noviembre".</p>
+                    
+                    <p><strong>Requisitos:</strong></p>
+                    <ol style="padding-left: 25px;">
+                        <li>Usar columna DNI como identificador único</li>
+                        <li>Crear hoja "Nuevas_Incorporaciones" con los resultados</li>
+                        <li>Incluir todas las columnas de información del farmacéutico</li>
+                        <li>Resaltar filas en verde claro</li>
+                        <li>Mostrar mensaje: "Se identificaron X nuevas incorporaciones"</li>
+                        <li>Si la hoja de resultados existe, eliminarla y recrearla</li>
+                    </ol>
+                    
+                    <p><strong>Tareas:</strong></p>
+                    <ol style="padding-left: 25px;">
+                        <li>Formule el prompt completo para enviar a la IA</li>
+                        <li>Describa los pasos para implementar el código en Excel</li>
+                        <li>¿Qué verificaría antes de ejecutar la macro?</li>
+                    </ol>
+                    
+                    <button class="btn-solucion" onclick="toggleSolucion(this)">Ver solución completa</button>
+                    <div class="solucion-contenido">
+                        <h4>Solución - Prompt para la IA:</h4>
+                        <pre><code>Necesito una macro en VBA para Excel que:
+
+1. Compare la hoja "Noviembre" con la hoja "Diciembre"
+2. Use la columna "DNI" como identificador único
+3. Identifique los DNIs que están en "Diciembre" pero NO en "Noviembre"
+4. Cree una nueva hoja llamada "Nuevas_Incorporaciones"
+5. Copie las filas completas de los nuevos farmacéuticos con todas sus columnas
+6. Aplique color de fondo verde claro (RGB: 198, 239, 206) a estas filas
+7. Añada encabezados en la primera fila con fondo verde oscuro y texto blanco
+8. Si la hoja "Nuevas_Incorporaciones" ya existe, elimínela antes de crear una nueva
+9. Muestre un mensaje final: "Se identificaron X nuevas incorporaciones"
+10. Use Option Explicit y declare todas las variables
+11. Desactive actualización de pantalla para mejorar rendimiento</code></pre>
+                        
+                        <h4 style="margin-top: 25px;">Pasos de implementación:</h4>
+                        <ol style="padding-left: 25px;">
+                            <li>Abrir Excel con los datos en las hojas correspondientes</li>
+                            <li>Guardar archivo como .xlsm (ej: "GestionFarmaceuticos.xlsm")</li>
+                            <li>Programador > Macros > Escribir nombre "IdentificarIncorporaciones" > Crear</li>
+                            <li>Borrar contenido predeterminado en editor VBA</li>
+                            <li>Pegar código de la IA</li>
+                            <li>Guardar en editor (Ctrl+S)</li>
+                            <li>Volver a Excel</li>
+                            <li>Alt+F8 > Seleccionar "IdentificarIncorporaciones" > Ejecutar</li>
+                        </ol>
+                        
+                        <h4 style="margin-top: 25px;">Verificaciones previas:</h4>
+                        <ul class="checklist">
+                            <li>Ambas hojas existen y se llaman exactamente "Noviembre" y "Diciembre"</li>
+                            <li>La columna DNI está presente en ambas hojas</li>
+                            <li>Los datos tienen encabezados en la primera fila</li>
+                            <li>No hay filas completamente vacías en medio de los datos</li>
+                            <li>El archivo está guardado en formato .xlsm</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3>Ejercicio 2: Validación de prescripciones (Nivel Intermedio)</h3>
+                
+                <div class="ejercicio">
+                    <div class="ejercicio-titulo">Enunciado</div>
+                    
+                    <p><strong>Contexto:</strong> Como responsable de farmacia, necesita verificar que todas las prescripciones cumplen con el formulario terapéutico del hospital.</p>
+                    
+                    <p><strong>Datos disponibles:</strong></p>
+                    <ul style="padding-left: 25px;">
+                        <li><strong>Hoja "Prescripciones":</strong> [ID_Prescripción, Médico, Paciente, Medicamento, Dosis]</li>
+                        <li><strong>Hoja "Formulario_Aprobado":</strong> [Medicamento, Principio_Activo, Categoría]</li>
+                    </ul>
+                    
+                    <p><strong>Objetivo:</strong> Identificar prescripciones de medicamentos que NO están en el formulario aprobado.</p>
+                    
+                    <p><strong>Requisitos:</strong></p>
+                    <ol style="padding-left: 25px;">
+                        <li>Comparar por nombre de medicamento</li>
+                        <li>Crear dos hojas de resultados: "Validadas" y "Fuera_Formulario"</li>
+                        <li>En "Fuera_Formulario", resaltar filas en amarillo</li>
+                        <li>Añadir una columna "Estado" con valor "APROBADO" o "REVISAR"</li>
+                        <li>Mostrar mensaje final con estadísticas completas</li>
+                    </ol>
+                    
+                    <button class="btn-solucion" onclick="toggleSolucion(this)">Ver solución propuesta</button>
+                    <div class="solucion-contenido">
+                        <p>Esta solución requiere un prompt más complejo que considere:</p>
+                        <ul style="padding-left: 25px; margin-top: 15px;">
+                            <li>Comparación ignorando mayúsculas/minúsculas</li>
+                            <li>Eliminación de espacios extra</li>
+                            <li>Cálculo de porcentaje de conformidad</li>
+                            <li>Manejo de dos hojas de salida simultáneas</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>Sugerencia:</strong> Comience con una versión básica y luego refine añadiendo validaciones adicionales.</p>
+                    </div>
+                </div>
+                
+                <h3>Ejercicio 3: Proyecto personal</h3>
+                
+                <div class="ejercicio">
+                    <div class="ejercicio-titulo">Desafío final</div>
+                    
+                    <p><strong>Tarea:</strong> Identifique una tarea repetitiva real de su trabajo que realice al menos una vez al mes y que involucre Excel.</p>
+                    
+                    <p><strong>Pasos:</strong></p>
+                    <ol style="padding-left: 25px;">
+                        <li>Describa detalladamente la tarea manual</li>
+                        <li>Identifique qué hojas y columnas están involucradas</li>
+                        <li>Formule el prompt completo para la IA</li>
+                        <li>Implemente la macro siguiendo los pasos aprendidos</li>
+                        <li>Documente el tiempo ahorrado</li>
+                    </ol>
+                    
+                    <div class="caja objetivo" style="margin-top: 20px;">
+                        <strong>Meta:</strong> Al finalizar este ejercicio, habrá creado una herramienta práctica que le ahorrará tiempo valioso en su trabajo real.
+                    </div>
+                </div>
+            </section>
+            
+            <section id="glosario">
+                <h2>Glosario de Términos</h2>
+                
+                <dl class="glosario">
+                    <dt>Array</dt>
+                    <dd>Estructura de datos que almacena múltiples valores en memoria. En VBA, usar arrays acelera significativamente el procesamiento al reducir accesos a celdas individuales.</dd>
+                    
+                    <dt>Compilación</dt>
+                    <dd>Proceso mediante el cual el código VBA se convierte en instrucciones ejecutables. Los errores de compilación indican problemas de sintaxis antes de ejecutar.</dd>
+                    
+                    <dt>Depuración</dt>
+                    <dd>Proceso de identificar y corregir errores en el código. En VBA, el botón "Depurar" permite ver en qué línea ocurrió un error.</dd>
+                    
+                    <dt>Editor de Visual Basic (VBE)</dt>
+                    <dd>Entorno integrado donde se escribe, edita y depura código VBA. Se accede con Alt+F11 desde Excel.</dd>
+                    
+                    <dt>Error en tiempo de ejecución</dt>
+                    <dd>Error que ocurre mientras la macro se está ejecutando, no durante la compilación. Ejemplos: división por cero, hoja no encontrada.</dd>
+                    
+                    <dt>Habilitar para macros (.xlsm)</dt>
+                    <dd>Formato de archivo de Excel que permite guardar código VBA. A diferencia de .xlsx, conserva las macros al cerrar el archivo.</dd>
+                    
+                    <dt>IA Generativa</dt>
+                    <dd>Tipo de inteligencia artificial (como ChatGPT, Claude) capaz de crear contenido nuevo, incluido código de programación, a partir de instrucciones en lenguaje natural.</dd>
+                    
+                    <dt>Ingeniería de Prompt</dt>
+                    <dd>Arte de formular instrucciones precisas y efectivas para que una IA genere los resultados deseados. En el contexto de macros, incluye especificar exactamente qué, cómo y dónde.</dd>
+                    
+                    <dt>Macro</dt>
+                    <dd>Secuencia automatizada de comandos que ejecuta tareas en Excel. Escrita en lenguaje VBA, puede realizar en segundos operaciones que tomarían horas manualmente.</dd>
+                    
+                    <dt>Método "Machacar"</dt>
+                    <dd>Técnica de actualizar código existente: abrir la macro, borrar todo el contenido, pegar código nuevo. Evita duplicados y confusión de versiones.</dd>
+                    
+                    <dt>Option Explicit</dt>
+                    <dd>Declaración que obliga a definir todas las variables antes de usarlas. Previene errores de escritura y mejora la calidad del código.</dd>
+                    
+                    <dt>Prompt</dt>
+                    <dd>Instrucción o petición que se envía a una herramienta de IA. Un buen prompt es específico, estructurado y completo.</dd>
+                    
+                    <dt>Range (Rango)</dt>
+                    <dd>Selección de una o más celdas en Excel. En VBA: <code>Range("A1:B10")</code> refiere al área rectangular desde A1 hasta B10.</dd>
+                    
+                    <dt>ScreenUpdating</dt>
+                    <dd>Actualización visual de Excel mientras se ejecuta una macro. Desactivarlo (<code>Application.ScreenUpdating = False</code>) acelera drásticamente la ejecución.</dd>
+                    
+                    <dt>Sub</dt>
+                    <dd>Abreviatura de "Subrutina". En VBA, toda macro comienza con <code>Sub NombreMacro()</code> y termina con <code>End Sub</code>.</dd>
+                    
+                    <dt>Variable</dt>
+                    <dd>Contenedor temporal que almacena información durante la ejecución de una macro. Ejemplo: <code>Dim totalPacientes As Integer</code> crea una variable numérica.</dd>
+                    
+                    <dt>VBA (Visual Basic for Applications)</dt>
+                    <dd>Lenguaje de programación utilizado para crear macros en Microsoft Office (Excel, Word, PowerPoint, Access).</dd>
+                    
+                    <dt>Worksheet (Hoja de cálculo)</dt>
+                    <dd>Cada pestaña individual dentro de un libro de Excel. En VBA: <code>Worksheets("NombreHoja")</code> accede a una hoja específica.</dd>
+                </dl>
+            </section>
+            
+            <section>
+                <h2>Conclusiones y Próximos Pasos</h2>
+                
+                <p>Ha completado este manual integral sobre creación de macros con inteligencia artificial. Ahora posee las herramientas conceptuales y prácticas para automatizar tareas complejas en Excel sin necesidad de ser programador.</p>
+                
+                <h3>Lo que ha aprendido</h3>
+                
+                <ul class="checklist">
+                    <li>Configurar Excel para trabajar con macros de forma segura</li>
+                    <li>Formular prompts efectivos para obtener código de calidad</li>
+                    <li>Implementar código VBA generado por IA en sus archivos</li>
+                    <li>Depurar errores sistemáticamente mediante retroalimentación con IA</li>
+                    <li>Aplicar macros a casos de uso reales del sector salud</li>
+                    <li>Conocer los límites y cuándo buscar alternativas</li>
+                </ul>
+                
+                <h3>Ruta de aprendizaje sugerida</h3>
+                
+                <div class="paso">
+                    <span class="paso-numero">1</span>
+                    <strong>Semanas 1-2: Fundamentos</strong>
+                    <p>Complete los ejercicios básicos. Familiarícese con el flujo: prompt → código → implementación → ejecución. Haga al menos 3 macros simples con sus propios datos.</p>
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">2</span>
+                    <strong>Semanas 3-4: Consolidación</strong>
+                    <p>Afronte problemas intermedios. Experimente con diferentes variaciones de prompts. Documente qué tipos de instrucciones funcionan mejor con la IA que use.</p>
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">3</span>
+                    <strong>Mes 2: Aplicación real</strong>
+                    <p>Identifique una tarea repetitiva en su trabajo diario y automatícela completamente. Mida el tiempo ahorrado. Comparta su macro con colegas (previa validación).</p>
+                </div>
+                
+                <div class="paso">
+                    <span class="paso-numero">4</span>
+                    <strong>Mes 3 en adelante: Proyectos complejos</strong>
+                    <p>Desarrolle sistemas integrados con múltiples macros. Considere formación complementaria en análisis de datos o herramientas avanzadas como Power Query.</p>
+                </div>
+                
+                <h3>Buenas prácticas a largo plazo</h3>
+                
+                <div class="caja consejo">
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Documente sus macros:</strong> Añada un comentario al inicio de cada macro explicando qué hace, qué hojas usa y quién la creó</li>
+                        <li><strong>Versionado:</strong> Cuando haga cambios significativos, guarde una copia del archivo con fecha</li>
+                        <li><strong>Pruebas:</strong> Siempre pruebe nuevas macros con datos de prueba antes de ejecutarlas en producción</li>
+                        <li><strong>Respaldo:</strong> Mantenga copias de seguridad de archivos críticos con macros</li>
+                        <li><strong>Compartir conocimiento:</strong> Enseñe a colegas interesados. Explicar refuerza su propio aprendizaje</li>
+                    </ul>
+                </div>
+                
+                <h3>Mensaje final</h3>
+                
+                <p>La automatización con IA democratiza capacidades que antes requerían años de formación en programación. Como directivo del sector salud, este conocimiento le permite:</p>
+                
+                <ul style="padding-left: 25px; margin-top: 15px;">
+                    <li>✅ <strong>Ahorrar tiempo</strong> en tareas repetitivas para enfocarse en decisiones estratégicas</li>
+                    <li>✅ <strong>Reducir errores</strong> humanos en procesos manuales</li>
+                    <li>✅ <strong>Mejorar la calidad</strong> de sus informes y análisis</li>
+                    <li>✅ <strong>Responder ágilmente</strong> a solicitudes de información de la dirección</li>
+                    <li>✅ <strong>Innovar</strong> en su área sin depender exclusivamente de recursos técnicos externos</li>
+                </ul>
+                
+                <p style="margin-top: 25px;">El dominio de estas herramientas es un viaje, no un destino. Cada macro que cree reforzará su comprensión y ampliará lo que considera posible automatizar. ¡Comience hoy con un problema pequeño y construya desde ahí!</p>
+                
+                <div class="caja objetivo" style="margin-top: 30px;">
+                    <strong>Su primera tarea:</strong> Antes de cerrar este manual, identifique UNA tarea concreta que realiza regularmente y que podría automatizar. Escríbala. Ese será su primer proyecto práctico.
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p style="font-size: 1.2em; font-weight: bold; margin-bottom: 15px;">Manual: Automatización con Macros e IA para Directivos de Salud</p>
+            <p>Servicio Andaluz de Salud - Subdirección de Farmacia y Prestaciones</p>
+            <p style="margin-top: 20px; font-size: 1em; opacity: 0.95;">
+                <strong>Basado en la clase impartida por Adriana Rivera Sequieros</strong><br>
+                16 de diciembre de 2024<br>
+                Diploma de Desarrollo Directivo en el Sector Salud
+            </p>
+            <p style="margin-top: 20px;">Versión 1.0 - Diciembre 2024</p>
+            <p style="margin-top: 25px; font-size: 0.9em; opacity: 0.85;">
+                Este manual ha sido desarrollado con fines educativos para personal directivo del sector salud.<br>
+                Para consultas o sugerencias de mejora, contacte con su departamento de formación.
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        function toggleSolucion(button) {
+            const contenido = button.nextElementSibling;
+            if (contenido.style.display === 'block') {
+                contenido.style.display = 'none';
+                button.textContent = button.textContent.replace('Ocultar', 'Ver');
+            } else {
+                contenido.style.display = 'block';
+                button.textContent = button.textContent.replace('Ver', 'Ocultar');
+            }
+        }
+        
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('nav a').forEach(link => {
+                link.style.background = '';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.background = 'rgba(255,255,255,0.2)';
+                }
+            });
+        });
+        
+        document.querySelectorAll('.checklist li').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('checked');
+            });
+        });
+    </script>
+</body>
+</html>
